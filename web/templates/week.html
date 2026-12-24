@@ -1,0 +1,4 @@
+{{define "page"}}{{template "apptop" .}}<div class="stats"><div><small>Tasks done</small><b>{{.Done}}</b></div><div><small>Minutes in focus</small><b>{{.Focus}}</b></div><div><small>Overdue</small><b>{{len .Late}}</b></div></div>
+<section class="card"><div class="week">{{range .Days}}<div class="wd"><b>{{.label}}</b><div class="wbar"><progress max="{{$.Most}}" value="{{.minutes}}"></progress><small>{{.minutes}} min</small></div><div>{{range .tasks}}<a class="tag t-done" href="/app/tasks/{{.id}}">{{trunc 40 .title}}</a> {{else}}<small>No tasks finished</small>{{end}}</div></div>{{end}}</div></section>
+{{if .Late}}<section class="card"><h3>Overdue</h3>{{range .Late}}<a class="line" href="/app/tasks/{{.id}}"><span>{{.title}}<small>Due {{.due}}</small></span></a>{{end}}</section>{{end}}
+{{template "append" .}}{{end}}

@@ -1,0 +1,6 @@
+{{define "page"}}{{template "apptop" .}}<form method="post" class="dump big"><textarea name="text" rows="9" required autofocus aria-label="Capture" placeholder="Send the offer tomorrow for 45 min
+Lunch with Mila on friday at 12:30
+Remind me to call grandma at 6pm
+Note: the quiet table is next to the window"></textarea><button class="btn">Sort this</button></form>
+<section class="card"><h3>Earlier captures</h3>{{range .Rows}}<a class="line" href="/app/capture/{{.id}}"><span>{{trunc 110 .body}}<small>{{ago .created_at}}, {{.n}} {{if eq .n 1}}item{{else}}items{{end}}</small></span>{{if .waiting}}<span class="tag t-waiting">{{.waiting}} to check</span>{{else}}<span class="tag t-done">Sorted</span>{{end}}</a>{{else}}<p class="empty">Nothing captured yet.</p>{{end}}</section>
+{{template "append" .}}{{end}}

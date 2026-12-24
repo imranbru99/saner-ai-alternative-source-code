@@ -1,0 +1,5 @@
+{{define "extradocs"}}<h2>Capture text</h2><pre>curl -X POST {{.Base}}/api/v1/capture \
+  -H "Authorization: Bearer $API_KEY" \
+  -d '{"text": "Lunch with Mila on friday at 12:30", "save": true}'</pre><p>The answer lists the <code>items</code> found. Leave out <code>save</code> to check them in the app first.</p><h2>Day plan</h2><p><code>GET /api/v1/plan?day=2026-03-04</code> returns the blocks of a day. <code>POST /api/v1/plan</code> builds the plan again and returns what <code>does_not_fit</code>. Both use the plan of the person who created the key.</p><h2>Ask your notes</h2><pre>curl -X POST {{.Base}}/api/v1/ask \
+  -H "Authorization: Bearer $API_KEY" \
+  -d '{"question": "What do I bring to the workshop?"}'</pre>{{end}}
