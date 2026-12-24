@@ -177,7 +177,7 @@ func (s *service) finish(u, t Row) error {
 		return nil
 	}
 	now := s.now(u)
-	n, err := s.a.DB.Run("UPDATE tasks SET status='done',done_day=?,updated_at=? WHERE id=? AND status<>'done'", now.Format("2006-01-02"), platform.Now(), t.I("id"))
+	n, err := s.a.DB.Changed("UPDATE tasks SET status='done',done_day=?,updated_at=? WHERE id=? AND status<>'done'", now.Format("2006-01-02"), platform.Now(), t.I("id"))
 	if err != nil || n == 0 {
 		return err
 	}
