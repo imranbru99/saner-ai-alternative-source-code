@@ -32,7 +32,9 @@ var Brand = platform.Brand{
 		{Href: "/app/capture", Label: "Capture", Icon: "mail", Min: "editor"}, {Href: "/app/tasks", Label: "Tasks", Icon: "check", Min: "viewer"}, {Href: "/app/events", Label: "Events", Icon: "clock", Min: "viewer"}, {Href: "/app/reminders", Label: "Reminders", Icon: "bell", Min: "viewer"},
 		{Href: "/app/notes", Label: "Notes", Icon: "file", Min: "viewer"}, {Href: "/app/ask", Label: "Ask", Icon: "chat", Min: "editor"}, {Href: "/app/week", Label: "Week", Icon: "chart", Min: "viewer"}, {Href: "/app/planner", Label: "Planner", Icon: "gear", Min: "viewer"},
 	},
-	Metrics:   map[string]string{"asks": "questions and captures"},
+	Metrics: map[string]string{"asks": "questions and captures"},
+	Post: platform.Post{Title: "A plan that fits in the day", Summary: "Count the hours before you fill them.",
+		Body: "A list of fourteen things for Tuesday is a wish. By noon it has turned into a reproach.\n\nTake the hours you really have and remove meetings, meals and the quarter hours between them. What remains is often three or four hours. Fill two thirds of it and leave the rest free, because something will happen.\n\nWhat does not fit has to go somewhere else now, while you still choose freely. Quietdesk tells you what is left over. It does not make the day any longer, and no program can."},
 	About:     []string{"Most planning tools ask you to be organised before they help. Quietdesk starts with the mess and does the sorting.", "It keeps one rule: a plan must fit in the day. If it does not, you are told what is left over."},
 	DocsIntro: "Send text to the capture box, read the day plan, ask your notes and manage every module.",
 }
