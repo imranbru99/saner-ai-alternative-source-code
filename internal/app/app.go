@@ -545,7 +545,7 @@ func (s *service) remind() {
 	for _, r := range rs {
 		s.a.Notify(r.I("created_by"), "Reminder: "+platform.Trunc(120, r.S("title")), fmt.Sprintf("/app/reminders/%d", r.I("id")))
 		if u, _ := s.a.DB.One("SELECT * FROM users WHERE id=?", r.I("created_by")); u != nil && r.B("by_email") {
-			s.a.Mail(u.S("email"), "Reminder: "+platform.Trunc(120, r.S("title")), r.S("title")+"\n\n"+s.a.Cfg.BaseURL+"/app")
+			s.a.MailPrivate(u.S("email"), "Reminder: "+platform.Trunc(120, r.S("title")), r.S("title")+"\n\n"+s.a.Cfg.BaseURL+"/app")
 		}
 	}
 }
